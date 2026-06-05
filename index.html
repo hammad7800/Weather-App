@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">☁️</div>
+        <div>
+          <div class="brand-title">Weather</div>
+          <div class="brand-subtitle">Fast • Clean • Basic JS</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="toggle">
+          <button id="unitBtn" class="pill" type="button" aria-label="Toggle unit">°C</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="search-card">
+        <form id="searchForm" class="search" autocomplete="off">
+          <div class="search-icon" aria-hidden="true">🔎</div>
+          <input
+            id="cityInput"
+            type="text"
+            placeholder="Search city (e.g. Delhi, London, Tokyo)"
+            required
+            maxlength="60"
+          />
+          <button id="searchBtn" class="primary" type="submit">Get Weather</button>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="error" class="error" role="alert"></div>
+      </section>
+
+      <section class="hero" id="hero" aria-live="polite">
+        <div class="hero-left">
+          <div class="location">
+            <div id="locationName" class="location-name">—</div>
+            <div id="locationMeta" class="location-meta">—</div>
+          </div>
+
+          <div class="temp-row">
+            <div id="temp" class="temp">—</div>
+            <div class="temp-unit" id="tempUnit">°C</div>
+          </div>
+
+          <div class="condition">
+            <div id="condition" class="condition-main">—</div>
+            <div id="conditionDesc" class="condition-desc">—</div>
+          </div>
+
+          <div class="aq-badge" id="aqBadge" title="This app shows basic weather only. (No AQI available without extra API)">
+            <span aria-hidden="true">📍</span>
+            <span>Weather forecast</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="weather-icon-wrap">
+            <div id="weatherIcon" class="weather-icon" aria-hidden="true">⛅</div>
+            <div class="weather-time">
+              <span id="localTime">Local time: —</span>
+            </div>
+          </div>
+
+          <div class="mini-metrics">
+            <div class="metric">
+              <div class="metric-label">Min</div>
+              <div class="metric-value" id="minTemp">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Max</div>
+              <div class="metric-value" id="maxTemp">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Humidity</div>
+              <div class="metric-value" id="humidity">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Wind</div>
+              <div class="metric-value" id="wind">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-card">
+        <h2 class="section-title">Today at a glance</h2>
+        <div class="details-grid">
+          <div class="detail">
+            <div class="detail-label">Feels like</div>
+            <div class="detail-value" id="feelsLike">—</div>
+          </div>
+          <div class="detail">
+            <div class="detail-label">Cloud cover</div>
+            <div class="detail-value" id="clouds">—</div>
+          </div>
+          <div class="detail">
+            <div class="detail-label">Pressure</div>
+            <div class="detail-value" id="pressure">—</div>
+          </div>
+          <div class="detail">
+            <div class="detail-label">Precipitation</div>
+            <div class="detail-value" id="precip">—</div>
+          </div>
+        </div>
+        <div class="footnote">
+          Data source: Open-Meteo (no API key). Some values may be unavailable depending on the location/model.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Built with HTML + CSS + Basic JavaScript.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
